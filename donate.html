@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate — NayePankh Foundation</title>
+  <meta name="description" content="Support NayePankh Foundation's work with a donation. All contributions are tax-exempted under 80G of the Indian Income Tax Act." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .donate-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .form-note {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: rgba(46, 110, 104, 0.1);
+      border-radius: 10px;
+      color: var(--teal);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    @media (max-width: 1024px) {
+      .donate-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <nav class="nav-wrap container">
+      <a href="index.html" class="logo">
+        <img class="logo-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/YKbL494Mv8Ip3qgy/logo-AVLW2LLWZkI8v845.png" alt="NayePankh Foundation logo" />
+        <span class="logo-name">NayePankh</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="join.html">Join Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="donate.html" class="btn btn-primary">Donate Now</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="tag">Donate</div>
+      <h1>Your contribution becomes someone's meal, book or blanket.</h1>
+      <p>Every donation is tax-exempted under 80G of the Indian Income Tax Act. 100% of contributions go directly toward our programs.</p>
+    </div>
+  </section>
+
+  <!-- ===================== DONATE FORM ===================== -->
+  <section class="section">
+    <div class="container donate-layout">
+
+      <form class="form-card reveal" data-demo-form>
+        <h2 style="font-family: var(--font-display); color: var(--teal); font-size: 1.6rem; margin-bottom: 24px;">Make a donation</h2>
+
+        <div class="field">
+          <label>Choose an amount (₹)</label>
+          <div class="amount-options">
+            <input type="radio" name="amount" id="amount500" value="500">
+            <label for="amount500">₹500</label>
+
+            <input type="radio" name="amount" id="amount1000" value="1000" checked>
+            <label for="amount1000">₹1,000</label>
+
+            <input type="radio" name="amount" id="amount2500" value="2500">
+            <label for="amount2500">₹2,500</label>
+
+            <input type="radio" name="amount" id="amount5000" value="5000">
+            <label for="amount5000">₹5,000</label>
+          </div>
+          <input type="radio" name="amount" id="amountCustom" value="custom" style="display:none;">
+          <input type="number" id="customAmount" placeholder="Or enter a custom amount" min="1" />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91" />
+          </div>
+          <div class="field">
+            <label for="pan">PAN (for 80G receipt)</label>
+            <input type="text" id="pan" name="pan" placeholder="Optional, for tax receipt" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cause">Donate towards</label>
+          <select id="cause" name="cause">
+            <option>General Fund</option>
+            <option>Food Distribution</option>
+            <option>Education Support</option>
+            <option>Health &amp; Hygiene Drives</option>
+            <option>Clothing &amp; Winter Drives</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Proceed to Donate</button>
+        <p class="form-note"></p>
+      </form>
+
+      <div class="donate-info reveal">
+        <div class="info-card">
+          <h3>Why donate to us?</h3>
+          <p>NayePankh Foundation is a UP Government, 80G &amp; 12A registered NGO. Your donation directly funds food, education, health and clothing programs for underprivileged communities.</p>
+        </div>
+        <div class="info-card">
+          <h3>Tax benefits</h3>
+          <div class="detail-row"><span>80G Certified</span><span>Yes</span></div>
+          <div class="detail-row"><span>12A Certified</span><span>Yes</span></div>
+          <div class="detail-row"><span>Tax deduction</span><span>As per IT Act</span></div>
+          <div class="detail-row"><span>Receipt</span><span>Emailed instantly</span></div>
+        </div>
+        <div class="info-card">
+          <h3>Other ways to help</h3>
+          <p>Can't donate right now? You can volunteer your time, donate clothes or books directly, or help us spread the word on social media.</p>
+          <div style="margin-top: 16px;">
+            <a href="join.html" class="btn btn-light" style="width: 100%; justify-content: center;">Volunteer Instead</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================== NEWSLETTER ===================== -->
+  <div class="newsletter-bar">
+    <div class="container">
+      <div class="newsletter-inner">
+        <h3>Stay updated on our drives &amp; stories.</h3>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.innerHTML='<span style=color:#fff;font-weight:600;padding:15px 20px>✓ Thank you for subscribing!</span>'">
+          <input type="email" placeholder="Enter your email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img class="logo-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/YKbL494Mv8Ip3qgy/logo-AVLW2LLWZkI8v845.png" alt="NayePankh Foundation logo" />
+            <span class="logo-name">NayePankh</span>
+          </a>
+          <p>A UP Government, 80G &amp; 12A registered NGO working to uplift underprivileged communities through food, education, health and clothing programs.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/nayepankhfoundation" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://www.facebook.com/nayepankhfoundation" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+            <a href="https://www.linkedin.com/company/nayepankh" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+            <a href="https://www.youtube.com/@nayepankhfoundation" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+            <a href="https://www.twitter.com/nayepankh" target="_blank" rel="noopener" aria-label="Twitter">X</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="join.html">Join Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:contact@nayepankh.com">contact@nayepankh.com</a></li>
+            <li><a href="tel:+918318500748">+91 83185 00748</a></li>
+            <li>Kanpur · Ghaziabad · India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NayePankh Foundation. All rights reserved.</span>
+        <span>Registered NGO · UP Government · 80G &amp; 12A</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Back to top
+    const btt = document.getElementById('backToTop');
+    if (btt) {
+      window.addEventListener('scroll', () => {
+        btt.classList.toggle('visible', window.scrollY > 400);
+      });
+      btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+  </script>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- WhatsApp -->
+  <a class="whatsapp-btn" href="https://wa.me/918318500748" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.478 2 12.004c0 1.774.462 3.497 1.34 5.012L2 22l5.131-1.312A9.956 9.956 0 0012.004 22C17.527 22 22 17.522 22 12.004 22 6.478 17.527 2 12.004 2zm0 18.19a8.168 8.168 0 01-4.163-1.138l-.299-.177-3.047.779.811-2.967-.194-.305A8.156 8.156 0 013.81 12.004c0-4.521 3.672-8.194 8.194-8.194 4.521 0 8.19 3.673 8.19 8.194 0 4.522-3.669 8.186-8.19 8.186z"/></svg>
+  </a>
+</body>
+</html>

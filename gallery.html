@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — NayePankh Foundation</title>
+  <meta name="description" content="Photos from NayePankh Foundation's community drives, distribution events and volunteer activities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 260px;
+      gap: 18px;
+    }
+    .masonry figure {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      margin: 0;
+      cursor: pointer;
+    }
+    .masonry figure img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .masonry figure:hover img { transform: scale(1.06); }
+    .masonry figure::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(28,78,74,0.5) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .masonry figure:hover::after { opacity: 1; }
+    .masonry figcaption {
+      position: absolute;
+      left: 16px; bottom: 16px;
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 1;
+    }
+    .masonry figure:hover figcaption { opacity: 1; transform: translateY(0); }
+    .m-tall { grid-row: span 2; }
+    .m-wide { grid-column: span 2; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(28,78,74,0.92);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2000;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 40px;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img {
+      max-width: 90vw; max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 32px;
+      color: var(--cream);
+      font-size: 2rem;
+      background: none; border: none; cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 900px) {
+      .masonry { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+      .m-wide { grid-column: span 2; }
+    }
+    @media (max-width: 540px) {
+      .masonry { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+      .m-wide, .m-tall { grid-column: span 1; grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <nav class="nav-wrap container">
+      <a href="index.html" class="logo">
+        <img class="logo-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/YKbL494Mv8Ip3qgy/logo-AVLW2LLWZkI8v845.png" alt="NayePankh Foundation logo" />
+        <span class="logo-name">NayePankh</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="join.html">Join Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="donate.html" class="btn btn-primary">Donate Now</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="tag">Gallery</div>
+      <h1>Moments worth more than words.</h1>
+      <p>A look at our volunteers, drives and the communities we work alongside.</p>
+    </div>
+  </section>
+
+  <!-- ===================== MASONRY GALLERY ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="masonry reveal-stagger">
+        <figure class="m-wide m-tall" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-01-31-at-9.40.45-pm-dWxpDb2pNbCaxERZ.jpeg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-01-31-at-9.40.45-pm-dWxpDb2pNbCaxERZ.jpeg" alt="Community outreach drive" loading="lazy" />
+          <figcaption>Community outreach drive</figcaption>
+        </figure>
+        <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=1045,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-02-05-at-9.13.03-am-YBgL64ZLPPI03WXe.jpeg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=1045,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-02-05-at-9.13.03-am-YBgL64ZLPPI03WXe.jpeg" alt="Volunteers in action" loading="lazy" />
+          <figcaption>Volunteers in action</figcaption>
+        </figure>
+        <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-02-05-at-9.13.05-am-AzGEo7LOeZi2gn9v.jpeg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-02-05-at-9.13.05-am-AzGEo7LOeZi2gn9v.jpeg" alt="Distribution event" loading="lazy" />
+          <figcaption>Distribution event</figcaption>
+        </figure>
+        <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/nyomtatott-184780375-AVLW214Gz2IpXNn4.jpg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/nyomtatott-184780375-AVLW214Gz2IpXNn4.jpg" alt="Clothing drive" loading="lazy" />
+          <figcaption>Clothing drive</figcaption>
+        </figure>
+        <figure class="m-tall" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/nyomtatott-184780375-mP4wg2o0j3Uv1ggM.jpg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/nyomtatott-184780375-mP4wg2o0j3Uv1ggM.jpg" alt="Volunteers group activity" loading="lazy" />
+          <figcaption>Volunteers group activity</figcaption>
+        </figure>
+        <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/nyomtatott-184780375-dWxpDB9gXRuoxvrv.jpg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/nyomtatott-184780375-dWxpDB9gXRuoxvrv.jpg" alt="Outreach program" loading="lazy" />
+          <figcaption>Outreach program</figcaption>
+        </figure>
+        <figure class="m-wide" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=963,fit=crop/YKbL494Mv8Ip3qgy/1-YD0yJ4erqEIN3ZWV.jpeg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=963,fit=crop/YKbL494Mv8Ip3qgy/1-YD0yJ4erqEIN3ZWV.jpeg" alt="NayePankh team" loading="lazy" />
+          <figcaption>NayePankh team</figcaption>
+        </figure>
+        <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=386,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-02-15-at-9.17.30-pm-AVLPXr08jETq2nyv.jpeg">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=386,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-02-15-at-9.17.30-pm-AVLPXr08jETq2nyv.jpeg" alt="Community event" loading="lazy" />
+          <figcaption>Community event</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section-tight">
+    <div class="cta-band reveal">
+      <h2>Want to be part of the next photo?</h2>
+      <div class="cta-actions">
+        <a href="join.html" class="btn btn-light">Join Our Team</a>
+        <a href="donate.html" class="btn btn-outline" style="border-color: var(--cream); color: var(--cream);">Donate Now</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== NEWSLETTER ===================== -->
+  <div class="newsletter-bar">
+    <div class="container">
+      <div class="newsletter-inner">
+        <h3>Stay updated on our drives &amp; stories.</h3>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.innerHTML='<span style=color:#fff;font-weight:600;padding:15px 20px>✓ Thank you for subscribing!</span>'">
+          <input type="email" placeholder="Enter your email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img class="logo-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/YKbL494Mv8Ip3qgy/logo-AVLW2LLWZkI8v845.png" alt="NayePankh Foundation logo" />
+            <span class="logo-name">NayePankh</span>
+          </a>
+          <p>A UP Government, 80G &amp; 12A registered NGO working to uplift underprivileged communities through food, education, health and clothing programs.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/nayepankhfoundation" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://www.facebook.com/nayepankhfoundation" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+            <a href="https://www.linkedin.com/company/nayepankh" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+            <a href="https://www.youtube.com/@nayepankhfoundation" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+            <a href="https://www.twitter.com/nayepankh" target="_blank" rel="noopener" aria-label="Twitter">X</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="join.html">Join Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:contact@nayepankh.com">contact@nayepankh.com</a></li>
+            <li><a href="tel:+918318500748">+91 83185 00748</a></li>
+            <li>Kanpur · Ghaziabad · India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NayePankh Foundation. All rights reserved.</span>
+        <span>Registered NGO · UP Government · 80G &amp; 12A</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img src="" alt="" id="lightbox-img" />
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.masonry figure').forEach(fig => {
+      fig.addEventListener('click', () => {
+        lightboxImg.src = fig.getAttribute('data-full');
+        lightboxImg.alt = fig.querySelector('img').alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) lightbox.classList.remove('open');
+    });
+    document.querySelector('.lightbox-close').addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
